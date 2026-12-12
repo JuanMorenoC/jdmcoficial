@@ -1,0 +1,97 @@
+<section class="game">
+  <header class="game__header">
+    <div>
+      <a mat-button routerLink="/proyectos/reales"
+        >← Volver a Proyectos Reales</a
+      >
+      <h2 class="game__title">Simulación Autónoma</h2>
+      <p class="game__subtitle">
+        Criaturas con redes neuronales que aprenden a sobrevivir por evolución.
+      </p>
+    </div>
+
+    <div class="game__actions">
+      <button type="button" class="btn btn--primary" (click)="toggleRun()">
+        {{ running ? "⏸ Pausar" : "▶ Reanudar" }}
+      </button>
+      <button type="button" class="btn" (click)="reset()">↺ Reiniciar</button>
+    </div>
+  </header>
+
+  <div class="hud">
+    <div class="stat">
+      <span class="stat__label">Generación</span>
+      <span class="stat__value">{{ hud.generation }}</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">Vivas</span>
+      <span class="stat__value">{{ hud.alive }} / {{ hud.total }}</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">Mejor (gen. anterior)</span>
+      <span class="stat__value">{{ hud.lastBest | number: "1.0-0" }}</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">Récord histórico</span>
+      <span class="stat__value">{{ hud.bestEver | number: "1.0-0" }}</span>
+    </div>
+    <div class="stat">
+      <span class="stat__label">Comida máx. (gen. ant.)</span>
+      <span class="stat__value">{{ hud.lastBestFood }}</span>
+    </div>
+  </div>
+
+  <div class="timebar" aria-label="Tiempo de la generación">
+    <div class="timebar__fill" [style.width.%]="hud.progress"></div>
+  </div>
+
+  <canvas #arena class="arena" width="960" height="560"></canvas>
+
+  <div class="toolbar">
+    <div class="speed">
+      <span>Velocidad:</span>
+      <button
+        *ngFor="let s of speeds"
+        type="button"
+        class="chip"
+        [class.chip--active]="speed === s"
+        (click)="setSpeed(s)"
+      >
+        {{ s }}x
+      </button>
+    </div>
+
+    <label class="check">
+      <input
+        type="checkbox"
+        [checked]="showSensors"
+        (change)="toggleSensors()"
+      />
+      Ver sensores del líder
+    </label>
+
+    <div class="legend">
+      <span><i class="dot dot--food"></i> Comida</span>
+      <span><i class="dot dot--poison"></i> Veneno</span>
+      <span><i class="dot dot--leader"></i> Líder</span>
+    </div>
+  </div>
+
+  <h3 class="section-title">Evolución del fitness</h3>
+  <canvas #chart class="chart" width="960" height="180"></canvas>
+  <p class="chart__legend">
+    <span class="line line--best"></span> Mejor
+    <span class="line line--avg"></span> Promedio
+  </p>
+
+  <details class="info">
+    <summary>¿Cómo funciona?</summary>
+    <p>
+      Cada criatura tiene un cerebro (red neuronal 5→8→6→2). Ve la comida y el
+      veneno más cercanos y su propia energía, y decide cuánto girar y a qué
+      velocidad avanzar. Al terminar cada generación, las mejores se reproducen
+      (cruce + mutación) y sus hijos forman la siguiente generación. Nadie
+      programó el comportamiento: emerge de la selección natural.
+    </p>
+  </details>
+</section>

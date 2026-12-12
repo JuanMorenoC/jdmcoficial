@@ -1,0 +1,39 @@
+<section class="proyectos" @fadeIn>
+  <a mat-button routerLink="/proyectos">← Volver a Proyectos</a>
+  <h2>Proyectos Reales</h2>
+
+  <mat-accordion multi="false">
+    @for (p of proyectos; track p.nombre) {
+      <mat-expansion-panel class="proyecto-panel">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <strong>{{ p.nombre }}</strong>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div class="proyecto-contenido">
+          <p>{{ p.descripcion }}</p>
+          <p><strong>Tecnologías:</strong> {{ p.tecnologias.join(", ") }}</p>
+
+          @if (p.repositorio) {
+            <div class="acciones">
+              <a
+                mat-button
+                color="primary"
+                [href]="p.repositorio"
+                target="_blank"
+              >
+                Ver repositorio
+              </a>
+            </div>
+          }
+          @if (p.demo) {
+            <a mat-stroked-button color="accent" [routerLink]="p.demo">
+              Ver Análisis Interactivo
+            </a>
+          }
+        </div>
+      </mat-expansion-panel>
+    }
+  </mat-accordion>
+</section>

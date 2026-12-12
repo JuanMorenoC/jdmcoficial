@@ -1,33 +1,23 @@
-<section class="proyectos" @fadeIn>
-  <h2>Proyectos</h2>
+<div class="contenedor">
+  <h2 class="titulo">Proyectos</h2>
 
-  <mat-accordion multi="false">
-    @for (p of proyectos; track p.nombre) {
-      <mat-expansion-panel class="proyecto-panel">
-        <mat-expansion-panel-header>
-          <mat-panel-title>
-            <strong>{{ p.nombre }}</strong>
-          </mat-panel-title>
-        </mat-expansion-panel-header>
+  <div class="tarjetas">
+    <mat-card class="tarjeta" routerLink="/proyectos/academicos">
+      <mat-card-header>
+        <mat-card-title>Proyectos Académicos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        Investigaciones y trabajos de mi formación.
+      </mat-card-content>
+    </mat-card>
 
-        <div class="proyecto-contenido">
-          <p>{{ p.descripcion }}</p>
-          <p><strong>Tecnologías:</strong> {{ p.tecnologias.join(', ') }}</p>
-
-          @if (p.repositorio) {
-            <div class="acciones">
-              <a mat-button color="primary" [href]="p.repositorio" target="_blank">
-                Ver repositorio
-              </a>
-            </div>
-          }
-          @if (p.demo) {
-            <a mat-stroked-button color="accent" [routerLink]="p.demo">
-              Ver Análisis Interactivo
-            </a>
-          }
-        </div>
-      </mat-expansion-panel>
-    }
-  </mat-accordion>
-</section>
+    <mat-card class="tarjeta" routerLink="/proyectos/reales">
+      <mat-card-header>
+        <mat-card-title>Proyectos Reales</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        Soluciones aplicadas a problemas reales.
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

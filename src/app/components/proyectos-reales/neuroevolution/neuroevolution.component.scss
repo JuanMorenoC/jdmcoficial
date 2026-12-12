@@ -1,0 +1,234 @@
+$bg: #0f172a;
+$panel: #111c33;
+$border: #1e293b;
+$text: #e2e8f0;
+$muted: #94a3b8;
+$primary: #6366f1;
+$primary-hover: #4f46e5;
+
+:host {
+    display: block;
+    padding: 1rem;
+}
+
+.game {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1.25rem;
+    background: $bg;
+    border: 1px solid $border;
+    border-radius: 14px;
+    color: $text;
+
+    &__header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    &__title {
+        margin: 0.5rem 0 0;
+        font-size: 1.5rem;
+        color: #a5b4fc;
+    }
+
+    &__subtitle {
+        margin: 0.25rem 0 0;
+        color: $muted;
+        font-size: 0.9rem;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+}
+
+.game ::ng-deep a[mat-button] {
+    color: $muted;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    font: inherit;
+    color: $text;
+    background: transparent;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+
+    &:hover {
+        background: #1e293b;
+    }
+
+    &--primary {
+        background: $primary;
+        border-color: $primary;
+        color: #fff;
+
+        &:hover {
+            background: $primary-hover;
+        }
+    }
+}
+
+.hud {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+
+    @media (max-width: 760px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.55rem 0.75rem;
+    background: $panel;
+    border: 1px solid $border;
+    border-radius: 8px;
+
+    &__label {
+        font-size: 0.72rem;
+        color: $muted;
+    }
+
+    &__value {
+        font-size: 1.15rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.timebar {
+    height: 6px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    background: $panel;
+    border-radius: 999px;
+
+    &__fill {
+        height: 100%;
+        background: linear-gradient(90deg, #22c55e, #fbbf24);
+    }
+}
+
+.arena,
+.chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid $border;
+    border-radius: 10px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0.75rem 0 1rem;
+    font-size: 0.9rem;
+    color: $muted;
+}
+
+.speed {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.chip {
+    padding: 0.2rem 0.6rem;
+    font: inherit;
+    color: $text;
+    background: $panel;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    cursor: pointer;
+
+    &--active {
+        background: $primary;
+        border-color: $primary;
+        color: #fff;
+    }
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+}
+
+.legend {
+    display: flex;
+    gap: 1rem;
+    margin-left: auto;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 0.25rem;
+    border-radius: 50%;
+
+    &--food {
+        background: #22c55e;
+    }
+
+    &--poison {
+        background: #ef4444;
+    }
+
+    &--leader {
+        background: #fbbf24;
+    }
+}
+
+.section-title {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    color: #a5b4fc;
+}
+
+.chart__legend {
+    margin: 0.4rem 0 1rem;
+    font-size: 0.8rem;
+    color: $muted;
+}
+
+.line {
+    display: inline-block;
+    width: 18px;
+    height: 3px;
+    margin: 0 0.25rem 0 0.75rem;
+    vertical-align: middle;
+
+    &--best {
+        background: #fbbf24;
+    }
+
+    &--avg {
+        background: #38bdf8;
+    }
+}
+
+.info {
+    color: $muted;
+    font-size: 0.9rem;
+
+    summary {
+        cursor: pointer;
+        color: $text;
+    }
+}
