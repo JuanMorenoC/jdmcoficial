@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "deploy": "npx ng build --configuration production --base-href \"/jdmcoficial/\" && npx angular-cli-ghpages --dir=dist/jdmcoficial/browser"
   },
   "private": true,
   "dependencies": {
